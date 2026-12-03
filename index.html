@@ -22,5 +22,13 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // 兜底：确保 Service Worker 以相对路径注册（GitHub Pages 子路径必需）
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {})
+        })
+      }
+    </script>
   </body>
 </html>
