@@ -1,10 +1,10 @@
-const CACHE = 'golden-lines-v2'
+const CACHE = 'golden-lines-v3'
 
 self.addEventListener('install', (event) => {
   self.skipWaiting()
   // 预缓存首页，确保服务器挂掉后离线也能打开
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.add('/index.html').catch(() => {}))
+    caches.open(CACHE).then((cache) => cache.add('./index.html').catch(() => {}))
   )
 })
 
@@ -26,10 +26,10 @@ self.addEventListener('fetch', (event) => {
       fetch(req)
         .then((res) => {
           const copy = res.clone()
-          caches.open(CACHE).then((c) => c.put('/index.html', copy))
+          caches.open(CACHE).then((c) => c.put('./index.html', copy))
           return res
         })
-        .catch(() => caches.match('/index.html').then((r) => r || Response.error()))
+        .catch(() => caches.match('./index.html').then((r) => r || Response.error()))
     )
     return
   }
